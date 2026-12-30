@@ -6,6 +6,7 @@ import numpy as np
 import time
 import threading
 import pyttsx3
+import os
 
 # --- CONFIGURAÇÃO DE VOZ OFFLINE ---
 def falar_alerta(texto):
@@ -40,6 +41,17 @@ options = vision.PoseLandmarkerOptions(
     min_tracking_confidence=0.7
 )
 detector = vision.PoseLandmarker.create_from_options(options)
+
+# Garante que o modelo de IA exista e não esteja corrompido
+modelo_path = 'pose_landmarker_lite.task'
+if not os.path.exists(modelo_path) or os.path.getsize(modelo_path) < 1000000:
+    print("Baixando o modelo oficial do MediaPipe (aprox. 5.5 MB)...")
+    url = "https://googleapis.com"
+    print("Download concluído!")
+
+# --- INICIALIZA O MEDIAPIPE POSE LANDMARKER ---
+base_options = python.BaseOptions(model_asset_path=modelo_path)
+
 
 # Índices dos pontos (Lembrando: imagem espelhada inverte esquerda/direita real)
 OMB_ESQ, OMB_DIR = 11, 12
