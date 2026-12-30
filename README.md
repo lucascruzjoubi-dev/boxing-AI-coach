@@ -31,7 +31,8 @@ Durante treinos de sombra (*shadowboxing*) sozinho, é comum desenvolver maus h�
 
 ### 1. Clone o repositório
 ```bash
-git clone https://github.com
+# Adicione https://github.com antes do caminho abaixo:
+git clone lucascruzjoubi-dev/Projeto-boxe-coach.git
 cd Projeto-boxe-coach
 ```
 
