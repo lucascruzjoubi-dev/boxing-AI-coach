@@ -1,2 +1,19 @@
-.cache
-*pose_landmarker_lite.task
+# Ambiente virtual Python
+venv/
+.venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+
+# Modelo binário do MediaPipe (baixado via script/terminal)
+*.task
+
+# Dados pessoais de treino
+historico_treinos.csv
+
+# Arquivos de sistema e IDE
+.vscode/
+.DS_Store
+Thumbs.db
